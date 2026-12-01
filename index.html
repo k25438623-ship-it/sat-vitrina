@@ -104,6 +104,79 @@
       font-size: 13px;
       color: #cbd2de;
     }
+    .manifesto {
+      margin-top: 24px;
+      background: #171a20;
+      border: 1px solid #262b35;
+      border-radius: 16px;
+      padding: 20px 18px;
+    }
+    .manifesto-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #5e81f4;
+      margin-bottom: 8px;
+    }
+    .manifesto h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #f3f5f8;
+    }
+    .manifesto-lead {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #9aa2b1;
+      margin-bottom: 18px;
+    }
+    .manifesto-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .manifesto-item {
+      background: #12151a;
+      border: 1px solid #232832;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .manifesto-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5e81f4;
+      background: rgba(94, 129, 244, 0.12);
+      border: 1px solid rgba(94, 129, 244, 0.28);
+      border-radius: 8px;
+      padding: 4px 7px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .manifesto-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f3f5f8;
+      margin-bottom: 4px;
+    }
+    .manifesto-item p {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #9aa2b1;
+    }
+    .manifesto-quote {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #262b35;
+      border-left: 3px solid #5e81f4;
+      padding-left: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #cbd2de;
+    }
   </style>
 </head>
 <body>
@@ -135,6 +208,55 @@
         <div class="card-desc">Добавь сюда название, описание, цену и ссылку для заказа.</div>
         <div class="card-meta">Оскемен</div>
       </article>
+    </section>
+
+    <section class="manifesto" id="manifesto" aria-label="Манифест SÄT Витрина">
+      <div class="manifesto-head">
+        <span class="manifesto-kicker">МАНИФЕСТ</span>
+        <h2>SÄT · Витрина — порядок и польза рядом</h2>
+        <p class="manifesto-lead">
+          Спокойный и честный цифровой каталог для людей и локальных дел в Оскемене:
+          минимум лишнего шума, ясные карточки и прямой контакт без потери времени.
+        </p>
+      </div>
+
+      <div class="manifesto-list">
+        <div class="manifesto-item">
+          <span class="manifesto-num">01</span>
+          <div>
+            <h3>Простота и скорость</h3>
+            <p>Строгий тёмный интерфейс, который быстро открывается на смартфоне и сразу показывает суть без сложных сценариев.</p>
+          </div>
+        </div>
+
+        <div class="manifesto-item">
+          <span class="manifesto-num">02</span>
+          <div>
+            <h3>Свой город и локальное дело</h3>
+            <p>Живые предложения кофеен, магазинов, мастеров и сервисов Оскемена в одном аккуратном пространстве.</p>
+          </div>
+        </div>
+
+        <div class="manifesto-item">
+          <span class="manifesto-num">03</span>
+          <div>
+            <h3>Честность и точность</h3>
+            <p>Понятные описания, актуальные условия и прямая связь с продавцом или заведением без лишних посредников.</p>
+          </div>
+        </div>
+
+        <div class="manifesto-item">
+          <span class="manifesto-num">04</span>
+          <div>
+            <h3>Рост шаг за шагом</h3>
+            <p>Постепенное развитие системы от проверенных локальных сценариев к новым возможностям с сохранением характера SÄT.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="manifesto-quote">
+        Когда нужное рядом, понятно и без лишнего шума.
+      </div>
     </section>
   </main>
 </body>
