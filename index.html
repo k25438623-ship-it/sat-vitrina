@@ -2,869 +2,140 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SÄT · Витрина — Оскемен</title>
-  <meta name="theme-color" content="#121417" />
-
-  <!-- Иконка и манифест -->
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" href="icon.jpg" />
+  <link rel="apple-touch-icon" href="icon.jpg" />
   <link rel="manifest" href="manifest.json" />
-
-  <!-- Превью при отправке ссылки в WhatsApp, Telegram, Threads и соцсети -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="SÄT · Витрина — Оскемен" />
-  <meta property="og:description" content="Десерты, цветы, кофе и магазины Оскемена с быстрым расчётом заказа в WhatsApp." />
-  <meta property="og:image" content="https://k25438623-ship-it.github.io/sat-vitrina/og-image.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SÄT · Витрина — Оскемен" />
-  <meta name="twitter:description" content="Десерты, цветы, кофе и магазины Оскемена с быстрым расчётом заказа в WhatsApp." />
-  <meta name="twitter:image" content="https://k25438623-ship-it.github.io/sat-vitrina/og-image.png" />
-
   <style>
-    :root {
-      --bg: #121417;
-      --surface: #191c21;
-      --surface-soft: #21252c;
-      --border: rgba(255, 255, 255, 0.07);
-      --text: #eceff4;
-      --muted: #8f98a6;
-      --accent: #7aa2f7;
-      --wa: #34a853;
-      --wa-bg: rgba(52, 168, 83, 0.14);
-      --danger: #ef4444;
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      background: #111317;
+      color: #f3f5f8;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 108px;
+      min-height: 100vh;
     }
-
-    .container { max-width: 680px; margin: 0 auto; padding: 0 18px; }
-
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(18, 20, 23, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: #171a20;
+      border-bottom: 1px solid #262b35;
     }
-    .header-row { display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-    .brand-mark {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      color: var(--text); font-weight: 700; font-size: 13px; letter-spacing: 0.8px;
-      padding: 5px 10px; border-radius: 10px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .brand-name { font-size: 17px; font-weight: 600; letter-spacing: -0.2px; }
-    .city-label { font-size: 13px; color: var(--muted); }
-
-    .intro { padding: 20px 0 12px; }
-    .intro h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.3px; }
-    .intro p { font-size: 14px; color: var(--muted); }
-
-    .search-wrap { margin: 12px 0 14px; }
-    .search-input, .field-input, .field-select {
-      width: 100%; background: var(--surface); border: 1px solid var(--border);
-      color: var(--text); padding: 12px 14px; border-radius: 13px;
-      font-size: 14px; outline: none; transition: border-color 0.2s;
-      font-family: inherit;
+    .brand-badge {
+      background: #232832;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid #323947;
     }
-    .search-input::placeholder, .field-input::placeholder { color: #67707e; }
-    .search-input:focus, .field-input:focus, .field-select:focus { border-color: rgba(122, 162, 247, 0.45); }
-
-    .cats {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;
-      scrollbar-width: none;
+    .brand-title {
+      font-size: 18px;
+      font-weight: 600;
     }
-    .cats::-webkit-scrollbar { display: none; }
-    .cat-btn {
-      white-space: nowrap; background: var(--surface); border: 1px solid var(--border);
-      color: var(--muted); padding: 9px 15px; border-radius: 999px;
-      font-size: 13px; font-weight: 500; cursor: pointer; transition: 0.2s;
+    .city {
+      font-size: 14px;
+      color: #9aa2b1;
     }
-    .cat-btn.active {
-      background: var(--surface-soft); color: var(--text);
-      border-color: rgba(255, 255, 255, 0.22);
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
     }
-
-    .list { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+    .hero {
+      background: #171a20;
+      border: 1px solid #262b35;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      color: #9aa2b1;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease;
+      background: #171a20;
+      border: 1px solid #262b35;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .card:hover { background: #1d2127; transform: translateY(-1px); }
-
-    .card-top { display: flex; gap: 14px; padding: 14px; align-items: center; }
-    .card-thumb {
-      width: 74px; height: 74px; border-radius: 12px;
-      object-fit: cover; background: var(--surface-soft); flex-shrink: 0;
+    .card-tag {
+      font-size: 12px;
+      color: #6f92ff;
+      font-weight: 600;
     }
-    .card-info { flex: 1; min-width: 0; }
-    .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .card-title { font-size: 16px; font-weight: 600; color: var(--text); }
-    .card-pill {
-      font-size: 11px; color: var(--muted); background: var(--surface-soft);
-      padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
     }
     .card-desc {
-      font-size: 13px; color: var(--muted); margin-top: 4px;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      font-size: 14px;
+      color: #9aa2b1;
+      line-height: 1.4;
     }
-    .card-footer {
-      border-top: 1px solid var(--border); padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: var(--muted);
+    .card-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 13px;
+      color: #cbd2de;
     }
-    .card-open-hint { color: var(--accent); font-weight: 500; }
-
-    .shop-page, .admin-page { padding-top: 16px; }
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: transparent; border: none; color: var(--muted);
-      font-size: 14px; cursor: pointer; padding: 6px 0 14px;
-    }
-    .back-btn:hover { color: var(--text); }
-
-    .visit-card, .panel-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; overflow: hidden; margin-bottom: 18px;
-    }
-    .panel-box { padding: 16px; }
-    .visit-cover { width: 100%; height: 180px; object-fit: cover; background: var(--surface-soft); }
-    .visit-body { padding: 18px; }
-    .visit-title { font-size: 21px; font-weight: 600; margin-bottom: 6px; }
-    .visit-desc { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
-    .visit-meta { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
-
-    .visit-links { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    .link-btn {
-      flex: 1; min-width: 130px; text-align: center; text-decoration: none;
-      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 500;
-      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
-      cursor: pointer;
-    }
-    .link-btn.wa-soft { background: var(--wa-bg); border-color: rgba(52, 168, 83, 0.35); color: #7ee29a; }
-
-    .menu-header {
-      display: flex; justify-content: space-between; align-items: baseline;
-      margin: 6px 0 12px;
-    }
-    .menu-header h2 { font-size: 16px; font-weight: 600; }
-    .menu-header span { font-size: 12px; color: var(--muted); }
-
-    .menu-list { display: flex; flex-direction: column; gap: 10px; }
-    .menu-item {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      transition: border-color 0.2s;
-    }
-    .menu-item.selected { border-color: rgba(52, 168, 83, 0.45); }
-    .item-info { flex: 1; }
-    .item-name { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
-    .item-note { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .item-price { font-size: 14px; font-weight: 600; color: var(--text); }
-
-    .stepper {
-      display: flex; align-items: center; gap: 10px;
-      background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 12px; padding: 4px;
-    }
-    .step-btn {
-      width: 30px; height: 30px; border-radius: 9px; border: none;
-      background: transparent; color: var(--text); font-size: 18px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-    .step-btn:hover { background: rgba(255, 255, 255, 0.06); }
-    .step-count { min-width: 18px; text-align: center; font-size: 14px; font-weight: 600; }
-    .add-first-btn, .primary-btn, .danger-btn {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      color: var(--text); padding: 9px 14px; border-radius: 11px;
-      font-size: 13px; font-weight: 500; cursor: pointer;
-    }
-    .primary-btn { background: var(--accent); color: #0f131a; border: none; font-weight: 600; }
-    .danger-btn { color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
-
-    .checkout-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-      background: rgba(25, 28, 33, 0.96); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border); padding: 12px 18px;
-    }
-    .checkout-inner {
-      max-width: 680px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .checkout-sum small { display: block; font-size: 12px; color: var(--muted); }
-    .checkout-sum strong { font-size: 17px; font-weight: 600; color: var(--text); }
-    .checkout-btn {
-      background: var(--wa); color: #fff; border: none;
-      padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
-    }
-
-    .form-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-    .form-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .form-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: block; }
-    .menu-edit-row {
-      display: grid; grid-template-columns: 1fr 110px 36px; gap: 8px; align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .footer-manage { margin-top: 34px; text-align: center; }
-    .manage-link {
-      background: none; border: none; color: #565f6e; font-size: 12px; cursor: pointer;
-    }
-    .manage-link:hover { color: var(--muted); }
-
-    .empty { text-align: center; color: var(--muted); padding: 42px 16px; font-size: 14px; }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="container header-row">
-    <a href="?" class="brand" onclick="goHome(event)">
-      <span class="brand-mark">SÄT</span>
-      <span class="brand-name">Витрина</span>
-    </a>
-    <span class="city-label">Оскемен</span>
-  </div>
-</header>
-
-<main class="container" id="app"></main>
-<div id="checkout-root"></div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-  const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyBucIzDa0qoAw2sYzT1Aq9R4za7BYF--CQ",
-    authDomain: "sat-vitrina.firebaseapp.com",
-    projectId: "sat-vitrina",
-    storageBucket: "sat-vitrina.firebasestorage.app",
-    messagingSenderId: "805943773956",
-    appId: "1:805943773956:web:16be6ebb971abc4b8e1e51",
-    measurementId: "G-2N1881SBQN"
-  };[span_1](start_span)[span_1](end_span)
-
-  const fbApp = initializeApp(FIREBASE_CONFIG);
-  const db = getFirestore(fbApp);
-  const auth = getAuth(fbApp);
-  const provider = new GoogleAuthProvider();
-
-  const CATEGORIES = [
-    { id: 'all', label: 'Все разделы' },
-    { id: 'desserts', label: 'Клубника и десерты' },
-    { id: 'flowers', label: 'Цветы и букеты' },
-    { id: 'food', label: 'Кофе и кафе' },
-    { id: 'gifts', label: 'Магазины и подарки' },
-    { id: 'beauty', label: 'Красота' },
-    { id: 'auto', label: 'Авто и услуги' }
-  ];
-
-  const DEMO_SHOPS = [
-    {
-      slug: 'berry-oskemen',
-      name: 'BerryBox Оскемен',
-      category: 'desserts',
-      tagline: 'Свежая клубника в бельгийском шоколаде и подарочные наборы с доставкой по городу.',
-      address: 'Оскемен, доставка и самовывоз',
-      hours: '09:00 – 22:00',
-      badge: 'Доставка сегодня',
-      whatsapp: '77000000001',
-      instagram: 'berrybox_ukg',
-      coverUrl: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=80',
-      menu: [
-        { id: 'b1', name: 'Набор клубники в шоколаде (12 шт.)', note: 'Молочный и белый бельгийский шоколад', price: 7500 },
-        { id: 'b2', name: 'Бокс «Комплимент» клубника + малина (16 шт.)', note: 'Подарочная упаковка и открытка', price: 10500 },
-        { id: 'b3', name: 'Большой праздничный набор (25 шт.)', note: 'Для особого повода', price: 15000 }
-      ]
-    },
-    {
-      slug: 'flora-ukg',
-      name: 'Лавка Цветов Оскемен',
-      category: 'flowers',
-      tagline: 'Сборные букеты, розы и композиции в коробках. Отправляем фото букета перед доставкой.',
-      address: 'пр. Назарбаева · доставка по Оскемену',
-      hours: '08:00 – 23:00',
-      badge: 'Открыто',
-      whatsapp: '77000000002',
-      instagram: 'flora_oskemen',
-      coverUrl: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80',
-      menu: [
-        { id: 'f1', name: 'Авторский букет дня (S)', note: 'Свежая сборка от флориста', price: 12000 },
-        { id: 'f2', name: '15 голландских роз с оформлением', note: 'Лента и подкормка для цветов', price: 16500 },
-        { id: 'f3', name: 'Композиция в шляпной коробке', note: 'Удобно дарить без вазы', price: 18000 }
-      ]
-    },
-    {
-      slug: 'marmelatte',
-      name: 'MarmeLatte',
-      category: 'food',
-      tagline: 'Утренний кофе, авторские напитки и свежие десерты с собой или в зале.',
-      address: 'ул. Крылова, 45',
-      hours: '08:00 – 21:00',
-      badge: 'Кофе с собой',
-      whatsapp: '77000000003',
-      instagram: 'marmelatte_ukg',
-      coverUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80',
-      menu: [
-        { id: 'm1', name: 'Капучино (300 мл)', note: 'Классический или на альтернативном молоке', price: 1100 },
-        { id: 'm2', name: 'Латте (300 мл)', note: 'Мягкий сливочный вкус', price: 1150 },
-        { id: 'm3', name: 'Фирменный раф', note: 'Ванильный или солёная карамель', price: 1350 },
-        { id: 'm4', name: 'Чизкейк Нью-Йорк', note: 'Порция 130 г', price: 1400 }
-      ]
-    }
-  ];
-
-  const state = {
-    shops: DEMO_SHOPS,
-    isLiveDb: false,
-    user: null,
-    category: 'all',
-    search: '',
-    cart: {},
-    editShop: null
-  };
-
-  const app = document.getElementById('app');
-  const checkoutRoot = document.getElementById('checkout-root');
-
-  function formatPrice(num) {
-    return Number(num || 0).toLocaleString('ru-RU') + ' ₸';
-  }
-
-  function getParams() {
-    return new URLSearchParams(window.location.search);
-  }
-
-  window.openShop = function(slug) {
-    state.cart = {};
-    const url = new URL(window.location);
-    url.searchParams.delete('admin');
-    url.searchParams.set('shop', slug);
-    window.history.pushState({}, '', url);
-    render();
-    window.scrollTo(0, 0);
-  };
-
-  window.openAdmin = function() {
-    const url = new URL(window.location);
-    url.searchParams.delete('shop');
-    url.searchParams.set('admin', '1');
-    window.history.pushState({}, '', url);
-    render();
-    window.scrollTo(0, 0);
-  };
-
-  window.goHome = function(e) {
-    if (e) e.preventDefault();
-    state.cart = {};
-    state.editShop = null;
-    const url = new URL(window.location);
-    url.searchParams.delete('shop');
-    url.searchParams.delete('admin');
-    window.history.pushState({}, '', url);
-    render();
-  };
-
-  window.updateQty = function(itemId, delta) {
-    const current = state.cart[itemId] || 0;
-    const next = Math.max(0, current + delta);
-    if (next === 0) delete state.cart[itemId];
-    else state.cart[itemId] = next;
-    render();
-  };
-
-  window.setCategory = function(id) {
-    state.category = id;
-    renderHome();
-  };
-
-  window.setSearch = function(val) {
-    state.search = val;
-    const input = document.querySelector('.search-input');
-    const pos = input ? input.selectionStart : val.length;
-    renderHome();
-    const next = document.querySelector('.search-input');
-    if (next) {
-      next.focus();
-      next.setSelectionRange(pos, pos);
-    }
-  };
-
-  function sendOrderToWhatsApp(shop) {
-    const menu = shop.menu || [];
-    const selectedItems = menu.filter(item => (state.cart[item.id] || 0) > 0);
-    if (!selectedItems.length) return;
-
-    let total = 0;
-    const lines = selectedItems.map((item, idx) => {
-      const qty = state.cart[item.id];
-      const sub = Number(item.price || 0) * qty;
-      total += sub;
-      return `${idx + 1}. ${item.name} × ${qty} = ${formatPrice(sub)}`;
-    });
-
-    const message = [
-      `Здравствуйте! Хочу сделать заказ через SÄT · Витрина (${shop.name}):`,
-      ``,
-      ...lines,
-      ``,
-      `Итого: ${formatPrice(total)}`,
-      `Подскажите, пожалуйста, по наличию и доставке/самовывозу.`
-    ].join('\n');
-
-    const waUrl = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(message)}`;
-    window.open(waUrl, '_blank', 'noopener');
-  }
-
-  function renderShopPage(slug) {
-    const shop = state.shops.find(s => s.slug === slug);
-    if (!shop) {
-      checkoutRoot.innerHTML = '';
-      app.innerHTML = `<div class="empty">Визитка не найдена.<br><br><button class="add-first-btn" onclick="goHome()">← Вернуться к разделам</button></div>`;
-      return;
-    }
-
-    const menu = shop.menu || [];
-    const directWaUrl = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(`Здравствуйте! Пишу вам из SÄT · Витрина (${shop.name}).`)}`;
-
-    let totalQty = 0;
-    let totalSum = 0;
-
-    const menuHtml = menu.map(item => {
-      const qty = state.cart[item.id] || 0;
-      const priceNum = Number(item.price || 0);
-      totalQty += qty;
-      totalSum += qty * priceNum;
-
-      const controlHtml = qty === 0
-        ? `<button class="add-first-btn" onclick="updateQty('${item.id}', 1)">+ Добавить</button>`
-        : `
-          <div class="stepper">
-            <button class="step-btn" onclick="updateQty('${item.id}', -1)">−</button>
-            <span class="step-count">${qty}</span>
-            <button class="step-btn" onclick="updateQty('${item.id}', 1)">+</button>
-          </div>
-        `;
-
-      return `
-        <div class="menu-item ${qty > 0 ? 'selected' : ''}">
-          <div class="item-info">
-            <div class="item-name">${item.name}</div>
-            ${item.note ? `<div class="item-note">${item.note}</div>` : ''}
-            <div class="item-price">${formatPrice(priceNum)}</div>
-          </div>
-          ${controlHtml}
-        </div>
-      `;
-    }).join('');
-
-    app.innerHTML = `
-      <div class="shop-page">
-        <button class="back-btn" onclick="goHome()">← Назад к витрине Оскемена</button>
-
-        <div class="visit-card">
-          ${shop.coverUrl ? `<img class="visit-cover" src="${shop.coverUrl}" alt="${shop.name}" />` : ''}
-          <div class="visit-body">
-            <h1 class="visit-title">${shop.name}</h1>
-            <p class="visit-desc">${shop.tagline || ''}</p>
-            <div class="visit-meta">
-              ${shop.address ? `<span>📍 ${shop.address}</span>` : ''}
-              ${shop.hours ? `<span>🕒 ${shop.hours}</span>` : ''}
-            </div>
-            <div class="visit-links">
-              ${shop.whatsapp ? `<a class="link-btn wa-soft" href="${directWaUrl}" target="_blank" rel="noopener">Написать в WhatsApp</a>` : ''}
-              ${shop.instagram ? `<a class="link-btn" href="https://instagram.com/${shop.instagram}" target="_blank" rel="noopener">Instagram @${shop.instagram}</a>` : ''}
-            </div>
-          </div>
-        </div>
-
-        <div class="menu-header">
-          <h2>Меню и цены</h2>
-          <span>Выберите позиции для расчёта</span>
-        </div>
-
-        <div class="menu-list">${menuHtml || '<div class="empty">Позиции скоро появятся</div>'}</div>
-      </div>
-    `;
-
-    if (totalQty > 0) {
-      checkoutRoot.innerHTML = `
-        <div class="checkout-bar">
-          <div class="checkout-inner">
-            <div class="checkout-sum">
-              <small>Выбрано позиций: ${totalQty}</small>
-              <strong>Итого: ${formatPrice(totalSum)}</strong>
-            </div>
-            <button class="checkout-btn" id="send-wa-btn">Заказать в WhatsApp</button>
-          </div>
-        </div>
-      `;
-      document.getElementById('send-wa-btn').onclick = () => sendOrderToWhatsApp(shop);
-    } else {
-      checkoutRoot.innerHTML = '';
-    }
-  }
-
-  function renderHome() {
-    checkoutRoot.innerHTML = '';
-    const q = state.search.trim().toLowerCase();
-
-    const filtered = state.shops
-      .filter(s => state.category === 'all' || s.category === state.category)
-      .filter(s => {
-        if (!q) return true;
-        const menu = s.menu || [];
-        return (
-          (s.name || '').toLowerCase().includes(q) ||
-          (s.tagline || '').toLowerCase().includes(q) ||
-          menu.some(m => (m.name || '').toLowerCase().includes(q))
-        );
-      });
-
-    const catsHtml = CATEGORIES.map(c => `
-      <button class="cat-btn ${state.category === c.id ? 'active' : ''}" onclick="setCategory('${c.id}')">
-        ${c.label}
-      </button>
-    `).join('');
-
-    const listHtml = filtered.map(shop => {
-      const prices = (shop.menu || []).map(m => Number(m.price || 0)).filter(n => n > 0);
-      const minPrice = prices.length ? Math.min(...prices) : null;
-      return `
-        <article class="card" onclick="openShop('${shop.slug}')">
-          <div class="card-top">
-            ${shop.coverUrl ? `<img class="card-thumb" src="${shop.coverUrl}" alt="${shop.name}" loading="lazy" />` : ''}
-            <div class="card-info">
-              <div class="card-title-row">
-                <h2 class="card-title">${shop.name}</h2>
-                ${shop.badge ? `<span class="card-pill">${shop.badge}</span>` : ''}
-              </div>
-              <p class="card-desc">${shop.tagline || ''}</p>
-            </div>
-          </div>
-          <div class="card-footer">
-            <span>${minPrice ? `от ${formatPrice(minPrice)} · ` : ''}${shop.hours || ''}</span>
-            <span class="card-open-hint">Открыть визитку →</span>
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    app.innerHTML = `
-      <section class="intro">
-        <h1>Витрина Оскемена</h1>
-        <p>Местные кофейни, десерты, цветы и магазины в одном спокойном месте</p>
-      </section>
-
-      <div class="search-wrap">
-        <input
-          class="search-input"
-          type="search"
-          placeholder="Найти десерт, букет, кофе или магазин..."
-          value="${state.search}"
-          oninput="setSearch(this.value)"
-        />
-      </div>
-
-      <div class="cats">${catsHtml}</div>
-
-      <div class="list">
-        ${listHtml || '<div class="empty">По вашему запросу пока ничего не нашлось</div>'}
-      </div>
-
-      <div class="footer-manage">
-        <button class="manage-link" onclick="openAdmin()">Управление витриной</button>
-      </div>
-    `;
-  }
-
-  window.loginGoogle = async function() {
-    try {
-      await signInWithPopup(auth, provider);
-    } catch (e) {
-      alert('Ошибка входа: ' + e.message);
-    }
-  };
-
-  window.logoutGoogle = async function() {
-    await signOut(auth);
-  };
-
-  window.startNewShop = function() {
-    state.editShop = {
-      slug: '',
-      name: '',
-      category: 'desserts',
-      tagline: '',
-      address: 'Оскемен',
-      hours: '09:00 – 21:00',
-      badge: 'Открыто',
-      whatsapp: '77',
-      instagram: '',
-      coverUrl: '',
-      menu: [{ id: 'item_' + Date.now(), name: '', note: '', price: '' }]
-    };
-    renderAdmin();
-  };
-
-  window.editExistingShop = function(slug) {
-    const found = state.shops.find(s => s.slug === slug);
-    if (!found) return;
-    state.editShop = JSON.parse(JSON.stringify(found));
-    if (!state.editShop.menu || !state.editShop.menu.length) {
-      state.editShop.menu = [{ id: 'item_' + Date.now(), name: '', note: '', price: '' }];
-    }
-    renderAdmin();
-  };
-
-  window.addMenuRow = function() {
-    state.editShop.menu.push({ id: 'item_' + Date.now(), name: '', note: '', price: '' });
-    renderAdmin();
-  };
-
-  window.removeMenuRow = function(idx) {
-    state.editShop.menu.splice(idx, 1);
-    renderAdmin();
-  };
-
-  window.updateMenuField = function(idx, field, val) {
-    state.editShop.menu[idx][field] = val;
-  };
-
-  window.saveShopToFirestore = async function(e) {
-    e.preventDefault();
-    const s = state.editShop;
-    const rawSlug = (s.slug || s.name || '').trim().toLowerCase()
-      .replace(/[^a-z0-9а-яё_-]+/gi, '-')
-      .replace(/^-+|-+$/g, '') || ('shop-' + Date.now());
-
-    const cleanMenu = (s.menu || [])
-      .filter(m => m.name && String(m.name).trim())
-      .map((m, i) => ({
-        id: m.id || ('m_' + i + '_' + Date.now()),
-        name: String(m.name).trim(),
-        note: String(m.note || '').trim(),
-        price: Number(String(m.price).replace(/\D/g, '')) || 0
-      }));
-
-    const payload = {
-      slug: rawSlug,
-      name: s.name.trim(),
-      category: s.category,
-      tagline: s.tagline.trim(),
-      address: s.address.trim(),
-      hours: s.hours.trim(),
-      badge: s.badge.trim(),
-      whatsapp: String(s.whatsapp).replace(/\D/g, ''),
-      instagram: String(s.instagram).replace(/^@/, '').trim(),
-      coverUrl: s.coverUrl.trim(),
-      menu: cleanMenu,
-      ownerUid: state.user.uid,
-      updatedAt: Date.now()
-    };
-
-    try {
-      await setDoc(doc(db, 'shops', rawSlug), payload);
-      state.editShop = null;
-      await loadFirestoreShops();
-      renderAdmin();
-      alert('Визитка сохранена в базе!');
-    } catch (err) {
-      alert('Не удалось сохранить (проверьте правила Firestore): ' + err.message);
-    }
-  };
-
-  window.deleteShopFromFirestore = async function(slug) {
-    if (!confirm('Удалить эту визитку из базы?')) return;
-    try {
-      await deleteDoc(doc(db, 'shops', slug));
-      await loadFirestoreShops();
-      renderAdmin();
-    } catch (err) {
-      alert('Ошибка удаления: ' + err.message);
-    }
-  };
-
-  function renderAdmin() {
-    checkoutRoot.innerHTML = '';
-    if (!state.user) {
-      app.innerHTML = `
-        <div class="admin-page">
-          <button class="back-btn" onclick="goHome()">← Вернуться на витрину</button>
-          <div class="panel-box">
-            <h2 style="font-size:18px; margin-bottom:6px;">Управление SÄT · Витрина</h2>
-            <p class="card-desc" style="margin-bottom:14px;">Войдите через Google, чтобы добавлять и редактировать заведения Оскемена.</p>
-            <button class="primary-btn" onclick="loginGoogle()">Войти через Google</button>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    if (state.editShop) {
-      const s = state.editShop;
-      const catOptions = CATEGORIES.filter(c => c.id !== 'all')
-        .map(c => `<option value="${c.id}" ${s.category === c.id ? 'selected' : ''}>${c.label}</option>`)
-        .join('');
-
-      const menuRows = s.menu.map((m, idx) => `
-        <div class="menu-edit-row">
-          <input class="field-input" placeholder="Название позиции" value="${m.name || ''}" oninput="updateMenuField(${idx}, 'name', this.value)" />
-          <input class="field-input" type="number" placeholder="Цена ₸" value="${m.price || ''}" oninput="updateMenuField(${idx}, 'price', this.value)" />
-          <button type="button" class="danger-btn" style="padding:10px 0;" onclick="removeMenuRow(${idx})">×</button>
-        </div>
-      `).join('');
-
-      app.innerHTML = `
-        <div class="admin-page">
-          <button class="back-btn" onclick="state.editShop=null; renderAdmin();">← К списку визиток</button>
-          <form class="panel-box" onsubmit="saveShopToFirestore(event)">
-            <h2 style="font-size:18px; margin-bottom:12px;">Карточка заведения / магазина</h2>
-            <div class="form-grid">
-              <div>
-                <label class="form-label">Название *</label>
-                <input class="field-input" required placeholder="Например: BerryBox Оскемен" value="${s.name}" oninput="state.editShop.name=this.value" />
-              </div>
-              <div>
-                <label class="form-label">Короткий адрес ссылки (латиницей, например berry-box)</label>
-                <input class="field-input" placeholder="berry-box" value="${s.slug}" oninput="state.editShop.slug=this.value" />
-              </div>
-              <div>
-                <label class="form-label">Раздел</label>
-                <select class="field-select" onchange="state.editShop.category=this.value">${catOptions}</select>
-              </div>
-              <div>
-                <label class="form-label">Описание (1–2 строки)</label>
-                <input class="field-input" placeholder="Что предлагаете, есть ли доставка" value="${s.tagline}" oninput="state.editShop.tagline=this.value" />
-              </div>
-              <div class="form-row">
-                <div style="flex:1;">
-                  <label class="form-label">Адрес или район</label>
-                  <input class="field-input" value="${s.address}" oninput="state.editShop.address=this.value" />
-                </div>
-                <div style="flex:1;">
-                  <label class="form-label">График работы</label>
-                  <input class="field-input" value="${s.hours}" oninput="state.editShop.hours=this.value" />
-                </div>
-              </div>
-              <div class="form-row">
-                <div style="flex:1;">
-                  <label class="form-label">WhatsApp (7705...)</label>
-                  <input class="field-input" placeholder="77051234567" value="${s.whatsapp}" oninput="state.editShop.whatsapp=this.value" />
-                </div>
-                <div style="flex:1;">
-                  <label class="form-label">Instagram (без @)</label>
-                  <input class="field-input" placeholder="username" value="${s.instagram}" oninput="state.editShop.instagram=this.value" />
-                </div>
-              </div>
-              <div class="form-row">
-                <div style="flex:1;">
-                  <label class="form-label">Плашка статуса</label>
-                  <input class="field-input" placeholder="Доставка / Открыто" value="${s.badge}" oninput="state.editShop.badge=this.value" />
-                </div>
-                <div style="flex:1;">
-                  <label class="form-label">Ссылка на обложку (URL фото)</label>
-                  <input class="field-input" placeholder="https://..." value="${s.coverUrl}" oninput="state.editShop.coverUrl=this.value" />
-                </div>
-              </div>
-
-              <div style="margin-top:8px;">
-                <label class="form-label">Меню / товары с ценами</label>
-                ${menuRows}
-                <button type="button" class="add-first-btn" onclick="addMenuRow()">+ Добавить ещё позицию</button>
-              </div>
-
-              <div style="margin-top:12px; display:flex; gap:10px;">
-                <button type="submit" class="primary-btn" style="flex:1;">Сохранить визитку</button>
-              </div>
-            </div>
-          </form>
-        </div>
-      `;
-      return;
-    }
-
-    const existingList = state.shops.map(s => `
-      <div class="menu-item">
-        <div class="item-info">
-          <div class="item-name">${s.name}</div>
-          <div class="item-note">${(s.menu || []).length} поз. · ${s.whatsapp || 'без WhatsApp'}</div>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="add-first-btn" onclick="editExistingShop('${s.slug}')">Изменить</button>
-          ${state.isLiveDb ? `<button class="danger-btn" onclick="deleteShopFromFirestore('${s.slug}')">Удалить</button>` : ''}
-        </div>
-      </div>
-    `).join('');
-
-    app.innerHTML = `
-      <div class="admin-page">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <button class="back-btn" style="padding:0;" onclick="goHome()">← На витрину</button>
-          <button class="manage-link" onclick="logoutGoogle()">Выйти (${state.user.email})</button>
-        </div>
-
-        <div class="panel-box" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
-          <div>
-            <div style="font-weight:600;">Визитки в каталоге</div>
-            <div style="font-size:12px; color:var(--muted);">${state.isLiveDb ? 'Подключено к базе Firestore' : 'Пока показаны демо-карточки (добавьте первую свою)'}</div>
-          </div>
-          <button class="primary-btn" onclick="startNewShop()">+ Добавить</button>
-        </div>
-
-        <div class="menu-list">${existingList}</div>
-      </div>
-    `;
-  }
-
-  function render() {
-    const params = getParams();
-    if (params.get('admin') === '1') renderAdmin();
-    else if (params.get('shop')) renderShopPage(params.get('shop'));
-    else renderHome();
-  }
-
-  async function loadFirestoreShops() {
-    try {
-      const snap = await getDocs(collection(db, 'shops'));
-      const loaded = [];
-      snap.forEach(d => {
-        const data = d.data();
-        loaded.push({ slug: data.slug || d.id, ...data });
-      });
-      if (loaded.length > 0) {
-        state.shops = loaded;
-        state.isLiveDb = true;
-      } else {
-        state.isLiveDb = false;
-      }
-      render();
-    } catch (err) {
-      console.warn('Firestore чтение:', err);
-    }
-  }
-
-  onAuthStateChanged(auth, user => {
-    state.user = user;
-    if (getParams().get('admin') === '1') renderAdmin();
-  });
-
-  window.addEventListener('popstate', render);
-  render();
-  loadFirestoreShops();
-</script>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">SÄT</span>
+      <span class="brand-title">Витрина</span>
+    </div>
+    <div class="city">Оскемен</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Каталог заведений и предложений</h1>
+      <p>Актуальные карточки, цены и контакты для жителей Оскемена в одном месте.</p>
+    </section>
+
+    <section class="grid" id="catalog">
+      <article class="card">
+        <span class="card-tag">Кофейня</span>
+        <div class="card-title">Marme Latte</div>
+        <div class="card-desc">Утренний кофе и напитки с собой, быстрый заказ и актуальное меню.</div>
+        <div class="card-meta">Крылова, 45 · с 7:30</div>
+      </article>
+
+      <article class="card">
+        <span class="card-tag">Витрина</span>
+        <div class="card-title">Новая позиция</div>
+        <div class="card-desc">Добавь сюда название, описание, цену и ссылку для заказа.</div>
+        <div class="card-meta">Оскемен</div>
+      </article>
+    </section>
+  </main>
 </body>
 </html>
